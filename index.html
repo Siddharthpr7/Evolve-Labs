@@ -121,7 +121,7 @@ footer nav{display:flex}
       <a class="btn" href="#model">See how it compares</a>
     </div>
     <div class="facts">
-      <div><strong>100</strong>trainers ready to deploy</div>
+      <div><strong>100+</strong>experienced trainers</div>
       <div><strong>Full-time</strong>not gig or part-time</div>
       <div><strong>1 contact</strong>a team lead for your project</div>
     </div>
@@ -279,8 +279,8 @@ footer nav{display:flex}
   const num = document.querySelector('.facts strong');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (num && !reduce) {
-    const end = +num.textContent, t0 = performance.now();
-    const tick = t => { const k = Math.min(1, (t - t0) / 1400); num.textContent = Math.round(end * (1 - (1 - k) ** 3)); if (k < 1) requestAnimationFrame(tick); };
+    const end = parseInt(num.textContent), t0 = performance.now();
+    const tick = t => { const k = Math.min(1, (t - t0) / 1400); num.textContent = Math.round(end * (1 - (1 - k) ** 3)) + (k < 1 ? '' : '+'); if (k < 1) requestAnimationFrame(tick); };
     requestAnimationFrame(tick);
   }
 
